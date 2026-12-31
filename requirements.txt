@@ -4,4 +4,4 @@ numpy
 joblib
 scikit-learn==1.7.2
 xgboost==1.6.2
-setuptools
+setuptools<81
