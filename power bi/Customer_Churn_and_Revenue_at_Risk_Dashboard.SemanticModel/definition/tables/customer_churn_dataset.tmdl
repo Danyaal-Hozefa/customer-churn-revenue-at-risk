@@ -1,0 +1,268 @@
+table customer_churn_dataset
+	lineageTag: 5b2662d4-ec57-4fe0-b045-d984fe83b94e
+
+	column CustomerID
+		dataType: string
+		lineageTag: b6fc34d8-158c-4582-af19-2b406acc357b
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: e2f97429-28ef-4d73-9e42-95f4bda17f1d
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 3bd88718-48b7-498a-926f-34d062051d17
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Senior Citizen'
+		dataType: string
+		lineageTag: 38359ac2-6b02-4ebd-8ab7-e1fdcd1932a1
+		summarizeBy: none
+		sourceColumn: Senior Citizen
+
+		annotation SummarizationSetBy = Automatic
+
+	column Partner
+		dataType: string
+		lineageTag: 31e8960b-a524-4e7e-a494-5dc7123f8b2b
+		summarizeBy: none
+		sourceColumn: Partner
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dependents
+		dataType: string
+		lineageTag: 5b7a3e45-f50e-4747-9655-f34b820ca203
+		summarizeBy: none
+		sourceColumn: Dependents
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tenure Months'
+		dataType: int64
+		formatString: 0
+		lineageTag: 082fed24-eda0-46c5-84da-c1d66daa1f32
+		summarizeBy: sum
+		sourceColumn: Tenure Months
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Phone Service'
+		dataType: string
+		lineageTag: 5cd8e985-b662-4ce1-91ec-04032ec7d73a
+		summarizeBy: none
+		sourceColumn: Phone Service
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Multiple Lines'
+		dataType: string
+		lineageTag: f8c59f13-07fa-4a9e-9a0c-897be1439820
+		summarizeBy: none
+		sourceColumn: Multiple Lines
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Internet Service'
+		dataType: string
+		lineageTag: 58331ac0-42db-428f-babc-1a72665c8f7e
+		summarizeBy: none
+		sourceColumn: Internet Service
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Online Security'
+		dataType: string
+		lineageTag: 2c1f0cef-a47a-45a1-8719-4ec467d52001
+		summarizeBy: none
+		sourceColumn: Online Security
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Online Backup'
+		dataType: string
+		lineageTag: 5af6b67b-dba5-4872-a2cd-44a766975f26
+		summarizeBy: none
+		sourceColumn: Online Backup
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Device Protection'
+		dataType: string
+		lineageTag: 93136d3d-6b4c-4912-b684-52613b122be1
+		summarizeBy: none
+		sourceColumn: Device Protection
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tech Support'
+		dataType: string
+		lineageTag: 01775446-12f0-4d30-9163-a78ee773abb2
+		summarizeBy: none
+		sourceColumn: Tech Support
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Streaming TV'
+		dataType: string
+		lineageTag: c826d9e8-3b40-40f0-863b-a6764740fc8f
+		summarizeBy: none
+		sourceColumn: Streaming TV
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Streaming Movies'
+		dataType: string
+		lineageTag: 6f623bc1-0ba7-42ac-be57-0ad145dd8481
+		summarizeBy: none
+		sourceColumn: Streaming Movies
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contract
+		dataType: string
+		lineageTag: 9c24f3aa-6b0f-43ae-80a6-ee2882a4baf2
+		summarizeBy: none
+		sourceColumn: Contract
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Paperless Billing'
+		dataType: string
+		lineageTag: 9ebe6c6a-e47b-4f26-9e1c-2d8d3c7e02c0
+		summarizeBy: none
+		sourceColumn: Paperless Billing
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Method'
+		dataType: string
+		lineageTag: f9714a2e-05d5-4b62-beb9-afab2d131179
+		summarizeBy: none
+		sourceColumn: Payment Method
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monthly Charges'
+		dataType: double
+		lineageTag: b7025e96-edd3-4b83-8493-e50f8b6fda8a
+		summarizeBy: sum
+		sourceColumn: Monthly Charges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Charges'
+		dataType: double
+		lineageTag: 121ea40c-0b3f-4bde-9c27-0cebd26dd027
+		summarizeBy: sum
+		sourceColumn: Total Charges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Churn Value'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a35e134-7cad-4447-8aa7-6ee83d72bae4
+		summarizeBy: sum
+		sourceColumn: Churn Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLTV
+		dataType: int64
+		formatString: 0
+		lineageTag: c647933b-3b66-4cc3-a162-f4e4fe8101b5
+		summarizeBy: sum
+		sourceColumn: CLTV
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Churn Reason'
+		dataType: string
+		lineageTag: 1603c76c-d1e4-4a3d-b6ad-c4d091a7f6a8
+		summarizeBy: none
+		sourceColumn: Churn Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tenure Group' =
+			
+			SWITCH(
+			    TRUE(),
+			    'customer_churn_dataset'[Tenure Months] <= 12, "0–12 Months",
+			    'customer_churn_dataset'[Tenure Months] <= 24, "13–24 Months",
+			    'customer_churn_dataset'[Tenure Months] <= 48, "25–48 Months",
+			    "49–72 Months"
+			)
+		lineageTag: 74b074fd-ddc5-4060-bcb0-37d2ea278eb7
+		summarizeBy: none
+		sortByColumn: 'Tenure Group Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tenure Group Sort' =
+			
+			SWITCH(
+			    TRUE(),
+			    'customer_churn_dataset'[Tenure Months] <= 12, 1,
+			    'customer_churn_dataset'[Tenure Months] <= 24, 2,
+			    'customer_churn_dataset'[Tenure Months] <= 48, 3,
+			    4
+			)
+		formatString: 0
+		lineageTag: 79388934-b5f5-40b5-b94e-ed53911aec5f
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Status' =
+			
+			IF(
+			    'customer_churn_dataset'[Churn Value] = 1,
+			    "Churned",
+			    "Retained"
+			)
+		lineageTag: 20dc599c-4aa4-46ad-85d9-915ced2be91c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Security & Support' =
+			
+			'customer_churn_dataset'[Online Security]
+			    & " + "
+			    & 'customer_churn_dataset'[Tech Support]
+		lineageTag: 6ac991a0-6a60-476c-bcd7-6174884f2b68
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition customer_churn_dataset = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("E:\Customer Chrun and Revenue at Risk Prediction\Data\Cleaned\customer_churn_dataset.csv"), [Delimiter = ",", Columns = 24, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"CustomerID", type text}, {"City", type text}, {"Gender", type text}, {"Senior Citizen", type text}, {"Partner", type text}, {"Dependents", type text}, {"Tenure Months", Int64.Type}, {"Phone Service", type text}, {"Multiple Lines", type text}, {"Internet Service", type text}, {"Online Security", type text}, {"Online Backup", type text}, {"Device Protection", type text}, {"Tech Support", type text}, {"Streaming TV", type text}, {"Streaming Movies", type text}, {"Contract", type text}, {"Paperless Billing", type text}, {"Payment Method", type text}, {"Monthly Charges", type number}, {"Total Charges", type number}, {"Churn Value", Int64.Type}, {"CLTV", Int64.Type}, {"Churn Reason", type text}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

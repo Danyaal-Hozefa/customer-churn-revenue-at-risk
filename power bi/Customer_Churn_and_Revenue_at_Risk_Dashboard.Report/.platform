@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Customer_Churn_and_Revenue_at_Risk_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fd711b02-62a2-4d24-909f-5d8f63895e71"
+  }
+}

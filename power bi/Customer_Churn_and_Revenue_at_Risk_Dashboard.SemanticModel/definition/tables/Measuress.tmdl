@@ -1,0 +1,97 @@
+table Measuress
+	lineageTag: 4cf0605f-a538-4824-b3cb-5fe7c2aa34e7
+
+	measure 'Total Customers' =
+			
+			DISTINCTCOUNT('customer_churn_dataset'[CustomerID])
+		formatString: #,0
+		lineageTag: 009c03ff-013f-4e5e-a5d1-d3f7bbccb17b
+
+	measure 'Churned Customers' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('customer_churn_dataset'[CustomerID]),
+			    'customer_churn_dataset'[Churn Value] = 1
+			)
+		formatString: 0
+		lineageTag: 934e2291-3b39-4796-843e-395161aea044
+
+	measure 'Churn Rate' =
+			
+			DIVIDE(
+			    [Churned Customers],
+			    [Total Customers],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ec944ce4-fbf1-4932-b58c-40f604e8b1b2
+
+	measure 'Historical Churned MRR' =
+			
+			CALCULATE(
+			    SUM('customer_churn_dataset'[Monthly Charges]),
+			    'customer_churn_dataset'[Churn Value] = 1
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 8540dde8-7183-46aa-a324-d70f94b63982
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Total Customers Scored' =
+			
+			DISTINCTCOUNT('customer_churn_prediction_results'[CustomerID])
+		formatString: 0
+		lineageTag: f5849d5b-3712-410b-b512-c2f050e21437
+
+	measure 'Predicted Churners' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('customer_churn_prediction_results'[CustomerID]),
+			    'customer_churn_prediction_results'[Predicted Churn] = 1
+			)
+		formatString: 0
+		lineageTag: a24a3cf1-a233-4ddf-a4ac-cfd6be6390f3
+
+	measure 'Predicted Churn Rate' =
+			
+			DIVIDE(
+			    [Predicted Churners],
+			    [Total Customers Scored],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4c72c945-8421-4d06-84a4-4a5b87ccc84c
+
+	measure 'Expected Monthly Revenue at Risk' =
+			
+			SUM('customer_churn_prediction_results'[Expected Monthly Revenue at Risk])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 44488fd8-9b1d-4c62-9ca1-cced91bb6806
+
+	measure 'Average Churn Probability' =
+			
+			AVERAGE('customer_churn_prediction_results'[Churn Probability])
+		lineageTag: 698ee8df-c36a-494d-a0b6-8642fc29a6d2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dummy
+		dataType: int64
+		formatString: 0
+		lineageTag: e3069389-b715-47b6-87cb-e55c962bbf20
+		summarizeBy: sum
+		sourceColumn: dummy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measuress = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WMlSKjQUA", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [dummy = _t]),
+				  #"Changed column type" = Table.TransformColumnTypes(Source, {{"dummy", Int64.Type}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
